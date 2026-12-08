@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="grandsessions provides reliable, modern digital services and support."
+  />
+  <title>grandsessions | Your Success, Our Priority</title>
+
+  <style>
+    :root {
+      --primary: #1a5f7a;
+      --primary-dark: #0e4a62;
+      --primary-light: #e3f0f5;
+      --accent: #f2b84b;
+      --accent-dark: #d99f2a;
+      --navy: #12303d;
+      --text: #2f4550;
+      --muted: #647a85;
+      --white: #ffffff;
+      --off-white: #f6fafc;
+      --border: #d7e5eb;
+      --shadow: 0 14px 35px rgba(18, 58, 73, 0.1);
+      --radius: 18px;
+      --touch-target: 44px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--white);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1140px, 90%);
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      max-width: 680px;
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+    }
+
+    .section-description {
+      max-width: 650px;
+      margin: 16px 0 0;
+      color: var(--muted);
+    }
+
+    /* ---- Enhanced Buttons ---- */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--touch-target);
+      padding: 12px 24px;
+      border: 2px solid var(--primary);
+      border-radius: 9px;
+      color: var(--white);
+      background: var(--primary);
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .button:hover {
+      border-color: var(--primary-dark);
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(26, 95, 122, 0.3);
+    }
+
+    .button:active {
+      transform: translateY(0) scale(0.97);
+      box-shadow: 0 2px 8px rgba(26, 95, 122, 0.3);
+    }
+
+    .button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .button-accent {
+      border-color: var(--accent);
+      color: var(--navy);
+      background: var(--accent);
+    }
+
+    .button-accent:hover {
+      border-color: var(--accent-dark);
+      background: var(--accent-dark);
+      color: var(--navy);
+      box-shadow: 0 6px 18px rgba(242, 184, 75, 0.4);
+    }
+
+    .button-light {
+      border-color: var(--white);
+      color: var(--white);
+      background: transparent;
+    }
+
+    .button-light:hover {
+      border-color: var(--white);
+      color: var(--primary-dark);
+      background: var(--white);
+      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.25);
+    }
+
+    .button-light:active {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .button-outline {
+      color: var(--primary);
+      background: transparent;
+    }
+
+    .button-outline:hover {
+      color: var(--white);
+      background: var(--primary);
+      box-shadow: 0 6px 18px rgba(26, 95, 122, 0.3);
+    }
+
+    .button-outline:active {
+      background: var(--primary-dark);
+    }
+
+    /* Hero-specific outline button (accent border) */
+    .button-outline-accent {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: transparent;
+    }
+
+    .button-outline-accent:hover {
+      border-color: var(--accent);
+      color: var(--navy);
+      background: var(--accent);
+      box-shadow: 0 6px 18px rgba(242, 184, 75, 0.4);
+    }
+
+    .button-outline-accent:active {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    /* Top information bar */
+    .topbar {
+      padding: 10px 0;
+      color: #d3e8f0;
+      background: var(--navy);
+      font-size: 0.86rem;
+    }
+
+    .topbar-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .topbar-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .topbar a:hover {
+      color: var(--white);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--navy);
+      font-size: 1.2rem;
+      font-weight: 850;
+      padding: 6px 0;
+    }
+
+    .brand:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .brand-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      color: var(--navy);
+      font-size: 0.93rem;
+      font-weight: 750;
+    }
+
+    .nav-links a:not(.button) {
+      padding: 8px 4px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:not(.button):hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:not(.button):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    /* Mobile menu button */
+    .mobile-menu-button {
+      display: none;
+      padding: 8px 11px;
+      min-width: var(--touch-target);
+      min-height: var(--touch-target);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--navy);
+      background: var(--white);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-menu-button:hover {
+      background: var(--off-white);
+    }
+
+    .mobile-menu-button:active {
+      transform: scale(0.93);
+      background: var(--primary-light);
+    }
+
+    .mobile-menu-button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 95px 0;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(242, 184, 75, 0.35), transparent 35%),
+        linear-gradient(125deg, #0e4a62 0%, #1a5f7a 52%, #1d4a5c 100%);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -160px;
+      bottom: -220px;
+      width: 560px;
+      height: 560px;
+      border: 50px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 740px;
+      margin: 0;
+      font-size: clamp(2.7rem, 5vw, 4.7rem);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 22px 0 30px;
+      color: #e3f2f7;
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card {
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 18px;
+      font-size: 1.25rem;
+    }
+
+    .quick-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .quick-detail:last-child {
+      border-bottom: 0;
+    }
+
+    .quick-detail-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--primary-dark);
+      background: var(--white);
+      font-size: 1rem;
+    }
+
+    .quick-detail strong,
+    .quick-detail span {
+      display: block;
+    }
+
+    .quick-detail strong {
+      font-size: 0.91rem;
+    }
+
+    .quick-detail span {
+      margin-top: 2px;
+      color: #d7eef5;
+      font-size: 0.84rem;
+    }
+
+    /* Trust strip */
+    .trust-strip {
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .trust-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .trust-item {
+      padding: 25px 20px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .trust-item:last-child {
+      border-right: 0;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 1.45rem;
+    }
+
+    .trust-item span {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Services */
+    .services {
+      background: var(--off-white);
+    }
+
+    .section-intro {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: #9bc6d8;
+      box-shadow: var(--shadow);
+      transform: translateY(-5px);
+    }
+
+    .service-card:focus-within {
+      border-color: #9bc6d8;
+      box-shadow: var(--shadow);
+    }
+
+    .service-icon {
+      display: grid;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 18px;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--primary);
+      background: var(--primary-light);
+      font-size: 1.55rem;
+    }
+
+    .service-card h3 {
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-size: 1.16rem;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .about-visual {
+      position: relative;
+      min-height: 405px;
+      border-radius: 24px;
+      background:
+        linear-gradient(145deg, rgba(26, 95, 122, 0.9), rgba(29, 74, 92, 0.88)),
+        #1a5f7a;
+      overflow: hidden;
+    }
+
+    .about-visual::before,
+    .about-visual::after {
+      position: absolute;
+      border: 30px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .about-visual::before {
+      top: -115px;
+      left: -105px;
+      width: 300px;
+      height: 300px;
+    }
+
+    .about-visual::after {
+      right: -85px;
+      bottom: -110px;
+      width: 260px;
+      height: 260px;
+    }
+
+    .about-quote {
+      position: absolute;
+      z-index: 1;
+      right: 28px;
+      bottom: 28px;
+      left: 28px;
+      padding: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 15px;
+      color: var(--white);
+      background: rgba(14, 58, 73, 0.4);
+      backdrop-filter: blur(7px);
+    }
+
+    .about-quote p {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .about-quote span {
+      color: #d3eef5;
+      font-size: 0.86rem;
+    }
+
+    .about-content p {
+      color: var(--muted);
+    }
+
+    .check-list {
+      display: grid;
+      gap: 12px;
+      padding: 0;
+      margin: 26px 0 30px;
+      list-style: none;
+    }
+
+    .check-list li {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .check-list li::before {
+      display: inline-grid;
+      width: 22px;
+      height: 22px;
+      margin-right: 10px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--primary);
+      content: "✓";
+      font-size: 0.78rem;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 0 0 90px;
+    }
+
+    .cta-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 48px;
+      border-radius: 22px;
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .cta-box h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+    }
+
+    .cta-box p {
+      max-width: 670px;
+      margin: 0;
+      color: #c6e0e8;
+    }
+
+    /* Contact */
+    .contact-section {
+      background: var(--off-white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .contact-detail {
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .contact-detail strong,
+    .contact-detail span {
+      display: block;
+    }
+
+    .contact-detail strong {
+      color: var(--navy);
+      font-size: 0.91rem;
+    }
+
+    .contact-detail span {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .contact-form {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      color: var(--navy);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #c8d9dc;
+      border-radius: 8px;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.14);
+    }
+
+    .privacy-note {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 8px;
+      color: #1e5d3a;
+      background: #dcfce7;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      padding: 45px 0 22px;
+      color: #c3dce4;
+      background: #0f2c38;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 30px;
+    }
+
+    .footer-brand {
+      color: var(--white);
+    }
+
+    .footer-brand p {
+      max-width: 350px;
+      margin: 12px 0 0;
+      color: #b8d2da;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .footer-links a {
+      padding: 6px 2px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-links a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .copyright {
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      color: #a6c0c8;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-content,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        gap: 38px;
+      }
+
+      .about-grid {
+        gap: 40px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trust-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trust-item:nth-child(2) {
+        border-right: 0;
+      }
+
+      .trust-item:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .topbar-content {
+        justify-content: center;
+      }
+
+      .topbar-items {
+        justify-content: center;
+      }
+
+      .navbar {
+        min-height: 68px;
+      }
+
+      .mobile-menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 5%;
+        left: 5%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 14px 12px;
+        min-height: var(--touch-target);
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-links .button {
+        margin-top: 5px;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      .section-intro,
+      .cta-box,
+      .footer-grid {
+        display: block;
+      }
+
+      .section-intro .button {
+        margin-top: 22px;
+      }
+
+      .cta-box {
+        padding: 34px 25px;
+      }
+
+      .cta-box .button {
+        margin-top: 22px;
+      }
+
+      .service-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-links {
+        margin-top: 25px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .brand {
+        font-size: 1.02rem;
+      }
+
+      .brand-icon {
+        width: 35px;
+        height: 35px;
+      }
+
+      .trust-content {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-item,
+      .trust-item:nth-child(2) {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .trust-item:last-child {
+        border-bottom: 0;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+    }
+
+    /* Reduce motion for users who prefer it */
+    @media (prefers-reduced-motion: reduce) {
+      .button,
+      .button:hover,
+      .button:active,
+      .mobile-menu-button,
+      .service-card,
+      .service-card:hover {
+        transition: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container topbar-content">
+      <div class="topbar-items">
+        <span>Reliable digital services and support</span>
+        <a href="mailto:hello@grandsessions.com">
+          ✉ hello@grandsessions.com
+        </a>
+      </div>
+
+      <span>Support available Monday–Friday</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="brand" aria-label="grandsessions home">
+        <span class="brand-icon">G</span>
+        <span>grandsessions</span>
+      </a>
+
+      <button
+        class="mobile-menu-button"
+        id="menuButton"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="button">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div>
+          <span class="hero-label">Modern solutions built for growth</span>
+
+          <h1>Simple tools. Better workflows. Real results.</h1>
+
+          <p>
+            grandsessions provides dependable digital services, practical
+            support, and streamlined solutions designed to help clients work
+            smarter and grow with confidence.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-light" href="#contact">Get Started</a>
+            <a class="button button-outline-accent" href="#services">Explore Services</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>Why work with us?</h2>
+
+          <div class="quick-detail">
+            <div class="quick-detail-icon">⚡</div>
+            <div>
+              <strong>Efficient solutions</strong>
+              <span>Tools and support designed to save time.</span>
+            </div>
+          </div>
+
+          <div class="quick-detail">
+            <div class="quick-detail-icon">✓</div>
+            <div>
+              <strong>Reliable support</strong>
+              <span>Clear communication from start to finish.</span>
+            </div>
+          </div>
+
+          <div class="quick-detail">
+            <div class="quick-detail-icon">↗</div>
+            <div>
+              <strong>Built to scale</strong>
+              <span>Flexible services that grow with your needs.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-content">
+        <div class="trust-item">
+          <strong>Fast</strong>
+          <span>Efficient workflows</span>
+        </div>
+
+        <div class="trust-item">
+          <strong>Secure</strong>
+          <span>Privacy-focused service</span>
+        </div>
+
+        <div class="trust-item">
+          <strong>Flexible</strong>
+          <span>Solutions for your needs</span>
+        </div>
+
+        <div class="trust-item">
+          <strong>Dedicated</strong>
+          <span>Client-focused support</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-intro">
+          <div>
+            <span class="section-label">Our Services</span>
+            <h2 class="section-title">Practical digital solutions for your business</h2>
+            <p class="section-description">
+              We help clients simplify work, improve processes, and build a
+              stronger digital foundation.
+            </p>
+          </div>
+
+          <a href="#contact" class="button button-outline">Talk With Us</a>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon">⚙</div>
+            <h3>Workflow Automation</h3>
+            <p>
+              Streamline repeatable tasks and create more efficient processes
+              for your team.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⌘</div>
+            <h3>API Solutions</h3>
+            <p>
+              Connect services and build flexible integrations that support
+              your business goals.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">◈</div>
+            <h3>Digital Setup</h3>
+            <p>
+              Establish a clear, organized online presence and operational
+              foundation.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">▣</div>
+            <h3>Website Support</h3>
+            <p>
+              Improve your website experience with updates, structure, and
+              user-focused design.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">↗</div>
+            <h3>Growth Strategy</h3>
+            <p>
+              Identify practical opportunities to improve how your business
+              reaches and serves clients.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">☏</div>
+            <h3>Ongoing Support</h3>
+            <p>
+              Get clear guidance and dependable assistance as your needs change.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="about-quote">
+            <p>“Good technology should make work easier, not more complicated.”</p>
+            <span>grandsessions Team</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-label">About Us</span>
+          <h2 class="section-title">Clear solutions without unnecessary complexity</h2>
+          <p>
+            grandsessions focuses on practical, reliable digital support.
+            We work with clients to understand their goals and create solutions
+            that are straightforward, useful, and built to last.
+          </p>
+
+          <ul class="check-list">
+            <li>Simple, client-focused communication</li>
+            <li>Flexible support for changing needs</li>
+            <li>Streamlined processes and smart tools</li>
+            <li>Solutions designed for long-term value</li>
+          </ul>
+
+          <a class="button" href="#contact">Work With Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Ready to simplify your digital workflow?</h2>
+            <p>
+              Tell us what you are working on, and we will help you identify
+              the next practical step.
+            </p>
+          </div>
+
+          <a class="button button-light" href="#contact">Get Started</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="section-label">Contact Us</span>
+          <h2 class="section-title">Let’s talk about your project</h2>
+          <p class="section-description">
+            Send us a message with a brief overview of what you need. We will
+            get back to you as soon as possible.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-detail">
+              <strong>Email Us</strong>
+              <span>hello@grandsessions.com</span>
+            </div>
+
+            <div class="contact-detail">
+              <strong>Support Hours</strong>
+              <span>Monday–Friday, 9:00 AM–5:00 PM</span>
+            </div>
+
+            <div class="contact-detail">
+              <strong>Service Area</strong>
+              <span>Remote support available for clients nationwide</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                placeholder="Your full name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="service">Service Interested In</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service</option>
+              <option value="Workflow Automation">Workflow Automation</option>
+              <option value="API Solutions">API Solutions</option>
+              <option value="Digital Setup">Digital Setup</option>
+              <option value="Website Support">Website Support</option>
+              <option value="Growth Strategy">Growth Strategy</option>
+              <option value="Ongoing Support">Ongoing Support</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">How Can We Help?</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Briefly describe your project or question."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="button">Send Message</button>
+
+          <div class="success-message" id="successMessage" role="status">
+            Thank you! Your message has been received. We'll get back to you shortly.
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand footer-brand">
+            <span class="brand-icon">G</span>
+            <span>grandsessions</span>
+          </a>
+
+          <p>
+            Practical digital solutions, reliable support, and better workflows.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="copyright">
+        © <span id="year"></span> grandsessions. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    const contactForm = document.getElementById("contactForm");
+    const successMessage = document.getElementById("successMessage");
+
+    menuButton.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuButton.setAttribute("aria-expanded", isOpen);
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    document.querySelectorAll("#navLinks a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      successMessage.classList.add("show");
+      contactForm.reset();
+
+      setTimeout(function () {
+        successMessage.classList.remove("show");
+      }, 7000);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
